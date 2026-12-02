@@ -119,6 +119,11 @@ export function baseRows(): string[] {
   return overlay(mirrorRows(LEFT), DETAILS);
 }
 
+/** Front rows without the braid/lanyard overlay (used to derive the back view). */
+export function plainRows(): string[] {
+  return mirrorRows(LEFT);
+}
+
 function frameFrom(rows: string[]) {
   return ascii(rows, AV);
 }

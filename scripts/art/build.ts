@@ -14,7 +14,10 @@ import * as BG from "./backgrounds";
 import * as PR from "./props";
 import * as SH from "./shrine";
 import { idleFrames, waveFrames, portrait } from "./avatar";
-import { petIdle } from "./pet";
+import { petIdle, petWalk } from "./pet";
+import { avatarSheet, dustStrip } from "./avatar-sheet";
+import * as WO from "./world";
+import * as TO from "./town";
 import { ICONS, renderIcon } from "./icons";
 import { icon32, appleIcon, ico, ogCard, cursors } from "./meta";
 
@@ -50,11 +53,34 @@ for (const theme of THEMES) {
   save(`${d}/shrine-mid.png`, SH.shrineMid(p, theme));
   save(`${d}/shrine-ground.png`, SH.shrineGround(p, theme));
   save(`${d}/torii-gate.png`, SH.toriiGate(p, theme));
+  // explore-mode street (Phase 2)
+  const w = `world/${theme}`;
+  save(`${w}/ground.png`, WO.worldGround(p, theme));
+  save(`${w}/fg.png`, WO.foreground(p, theme));
+  save(`${w}/lamp.png`, WO.lamp(p, theme));
+  save(`${w}/bench.png`, WO.bench(p));
+  save(`${w}/vending.png`, WO.vending(p, theme));
+  save(`${w}/tree.png`, WO.tree(p));
+  // Phase 3 town
+  save(`${w}/shrine-ground.png`, TO.shrineWorldGround(p, theme));
+  save(`${w}/toro.png`, TO.toroSprite(p, theme));
+  save(`${w}/departures.png`, TO.departuresBoard(p, theme));
+  save(`${w}/bamboo.png`, TO.bambooGrove(p, theme));
+  save(`${w}/ground-seam.png`, TO.groundSeam(WO.worldGround(p, theme), TO.shrineWorldGround(p, theme)));
 }
 
 save("sprites/avatar-idle.png", strip(idleFrames()));
 save("sprites/avatar-wave.png", strip(waveFrames()));
 save("sprites/pet-idle.png", petIdle());
+save("sprites/pet-walk.png", petWalk());
+const sheet = avatarSheet();
+save("sprites/avatar.png", sheet.png);
+writeFileSync(join(PUB, "sprites", "avatar.json"), JSON.stringify(sheet.json));
+save("sprites/dust.png", dustStrip());
+save("world/light.png", WO.light());
+TO.CAB_KEYS.forEach((c) => save(`world/cabinet-${c}.png`, TO.cabinet(c)));
+save("world/keycap.png", TO.keycap());
+save("world/bubble.png", TO.bubble());
 save("sprites/portrait.png", portrait());
 
 for (const key of Object.keys(ICONS)) save(`icons/${key}.png`, renderIcon(key));

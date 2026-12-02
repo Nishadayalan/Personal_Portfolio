@@ -3,8 +3,12 @@
 A portfolio for **Nisha D** (full-stack developer) built as a small walkable Japanese neighbourhood in
 32-bit-era pixel art, with a fast, accessible **Read mode** that is always available.
 
-> Status: **Phase 1 complete.** Scaffold, content model, three themes, pixel UI kit, complete Read mode and the contact API.
-> Explore mode (PixiJS world) arrives in Phases 2–3.
+> Status: **Phase 3 complete.** Read mode is finished. Explore mode is a walkable town with all 7 places:
+> station, departures board + post box (Contact), Ramen-ya (About), arcade cabinets (Projects), tech shop (Skills),
+> shrine path with 7 milestone gates (Journey) and the ema board (Achievements). Explore is the default on desktop.
+> Atmosphere and polish (Phase 4) and hardening (Phase 5) are next.
+
+**Explore controls:** WASD / arrows move · Shift run · E interact · click or tap to walk · R or Esc back to Read mode.
 
 ## Quick start
 
@@ -48,6 +52,7 @@ src/styles/tokens.css      ← day / evening / night design tokens
 src/styles/ui-kit.css      ← pixel panels, buttons, focus rings, scrollbars
 src/components/read-mode/  ← sections (server components) + small client islands
 src/components/hud/        ← sticky train-line nav, theme toggle, resume button
+src/game/                  ← Explore mode: engine/, systems/ (input, camera, collision), entities/, scenes/, zones/
 src/app/api/contact/       ← Resend route handler (zod, honeypot, rate limit)
 src/assets/manifest.ts     ← every asset path + pixel size
 scripts/art/               ← programmatic placeholder art generator

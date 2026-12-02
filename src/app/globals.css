@@ -3,6 +3,7 @@
 @import "../styles/ui-kit.css";
 @import "../styles/scene.css";
 @import "../styles/read-mode.css";
+@import "../styles/explore.css";
 
 @theme inline {
   --color-bg: var(--bg);

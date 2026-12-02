@@ -46,7 +46,7 @@ export function Hero() {
         </div>
 
         <div className="hero__cta">
-          <a href="#about" className="px-btn" data-press-start>
+          <a href="#about" className="px-btn" data-press-start data-explore-launch>
             <PixelIcon name="arrow" size={16} />
             Press start
           </a>

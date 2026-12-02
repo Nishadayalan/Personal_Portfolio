@@ -8,6 +8,7 @@ import { Achievements } from "@/components/read-mode/Achievements";
 import { Contact } from "@/components/read-mode/Contact";
 import { Noren } from "@/components/read-mode/Section";
 import { ReadMotion } from "@/components/read-mode/ReadMotion";
+import { ExploreLauncher } from "@/components/ExploreLauncher";
 import { profile } from "@/content/profile";
 
 /**
@@ -52,6 +53,7 @@ export default function Page() {
         </a>
       </footer>
       <ReadMotion />
+      <ExploreLauncher />
     </>
   );
 }

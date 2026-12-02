@@ -32,7 +32,7 @@ function LinkButton({ href, label, primary }: { href: string | null; label: stri
   );
 }
 
-function Cabinet({ p, i }: { p: Project; i: number }) {
+export function Cabinet({ p, i }: { p: Project; i: number }) {
   return (
     <article
       className="cab"

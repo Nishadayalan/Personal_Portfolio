@@ -168,3 +168,129 @@ export function petIdle(): Img {
     frame(Math.PI * 1.5, true, false),
   ]);
 }
+
+// ---------------------------------------------------------------------------
+/**
+ * Side-view trot (facing RIGHT; the engine mirrors it for left).
+ * Same kitsune: white fur, crimson-tipped tails trailing behind, red inner ear,
+ * forehead mark + eye liner. 4 frames of 44×32: diagonal leg pairs alternate,
+ * body bobs on the passing frames, tails sway against the stride.
+ */
+function walkFrame(f: number): Img {
+  const img = new Img(FW, FH);
+  const ph = (f / 4) * Math.PI * 2;
+  // the whole body sits 3 px lower than a regular fox: short chibi legs (≈5 px), paws stay on y=29
+  const bob = (f % 2 === 1 ? -1 : 0) + 3;
+  const swing = Math.sin(ph) * 1.8;
+
+  // tails trailing up-and-back (behind everything)
+  for (const [a, len] of [
+    [-2.7, 11],
+    [-2.35, 12],
+    [-2.0, 10],
+  ] as const)
+    layer(img, (g) => plume(g, 13, 18 + bob, a - Math.sin(ph) * 0.12, len));
+
+  // a leg: from the body down to a paw, offset forward/back by the stride
+  const leg = (g: Img, x: number, dx: number, shade: boolean) => {
+    const foot = Math.round(x + dx);
+    const lift = dx > 1.2 ? 1 : 0; // the swinging leg lifts a little
+    g.line(x, 21 + bob, foot, 29 - lift, shade ? C.deep : C.white);
+    g.line(x + 1, 21 + bob, foot + 1, 29 - lift, shade ? C.deep : C.white);
+    g.rect(foot, 29 - lift, 3, 1, shade ? C.deep : C.white);
+  };
+  // far legs (shaded), drawn before the body
+  layer(img, (g) => {
+    leg(g, 15, -swing, true);
+    leg(g, 27, swing, true);
+  });
+
+  // body + chest
+  layer(img, (g) => {
+    g.ellipse(20, 19 + bob, 9, 4.8, C.white);
+    g.ellipse(27, 16 + bob, 4, 5, C.white);
+    for (let y = 20 + bob; y < 25 + bob; y++)
+      for (let x = 12; x < 29; x++) if (g.hex(x, y) === W && dither(x, y, 0.55)) g.set(x, y, C.shade);
+    // flank swirl (kitsune marking)
+    g.set(17, 17 + bob, C.red);
+    g.set(18, 16 + bob, C.red);
+    g.set(19, 17 + bob, C.red);
+    g.set(18, 18 + bob, C.red);
+  });
+
+  // near legs (the opposite diagonal pair)
+  layer(img, (g) => {
+    leg(g, 14, swing, false);
+    leg(g, 26, -swing, false);
+  });
+
+  // ears: back ear (shaded) then front ear with red inner
+  layer(img, (g) => {
+    g.poly(
+      [
+        [27, 9 + bob],
+        [28, 1 + bob],
+        [31, 8 + bob],
+      ],
+      C.shade,
+    );
+    g.poly(
+      [
+        [30, 8 + bob],
+        [33, 0 + bob],
+        [35, 8 + bob],
+      ],
+      C.white,
+    );
+    g.poly(
+      [
+        [31.5, 7 + bob],
+        [33, 3 + bob],
+        [34, 7 + bob],
+      ],
+      C.red,
+    );
+  });
+
+  // head: round cranium + long pointed snout + cheek ruff
+  layer(img, (g) => {
+    g.ellipse(31, 12 + bob, 5.5, 5, C.white);
+    g.poly(
+      [
+        [34, 10 + bob],
+        [41, 13.5 + bob],
+        [40, 15 + bob],
+        [34, 16.5 + bob],
+      ],
+      C.white,
+    );
+    g.poly(
+      [
+        [27, 13 + bob],
+        [25, 18 + bob],
+        [30, 17 + bob],
+      ],
+      C.white,
+    );
+    for (let x = 28; x < 41; x++)
+      for (let y = 14 + bob; y < 18 + bob; y++) if (g.hex(x, y) === W && dither(x, y, 0.5)) g.set(x, y, C.shade);
+  });
+
+  // face details
+  img.rect(40, 13 + bob, 2, 2, C.eye); // nose tip
+  img.set(33, 11 + bob, C.eye); // slanted eye
+  img.set(34, 11 + bob, C.eye);
+  img.set(34, 10 + bob, C.eye);
+  img.set(36, 9 + bob, C.red); // upswept liner
+  img.set(35, 10 + bob, C.red);
+  img.set(31, 8 + bob, C.red); // forehead mark
+  img.set(32, 9 + bob, C.red);
+  img.set(30, 9 + bob, C.red);
+  img.set(33, 14 + bob, C.redHi); // cheek mark
+  return img;
+}
+
+/** 176×32 trot strip: 4 frames of 44×32, facing right */
+export function petWalk(): Img {
+  return strip([0, 1, 2, 3].map(walkFrame));
+}

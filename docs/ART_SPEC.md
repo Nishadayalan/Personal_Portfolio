@@ -59,7 +59,9 @@ These choices keep her clearly different from licensed characters: a cream knit 
 | `look`           | 4      | 4   | front only, glances left/right after 6s idle               |
 
 - Extra effect sprites: `dust_puff` 8×8 ×4 frames, `bubble_exclaim` 8×10 ×2 frames, ellipse shadow 18×5.
-- **Placeholder now:** `sprites/avatar-idle.png` (128×48 = 4 front frames) and `sprites/avatar-wave.png` (128×48 = 4 frames).
+- **Generated (Phase 2):** `sprites/avatar.png` (416×240) + `sprites/avatar.json` (TexturePacker JSON-hash with `animations`, pivot in each frame's `anchor`). Rows: down, left, right, up, extra. Columns per direction: `idle` ×4 · `walk` ×6 · `interact` ×3. Extra row: `wave` ×4 · `look` ×4. Run reuses `walk` at 15 fps. Left is the mirrored right.
+- Read-mode decoration strips: `sprites/avatar-idle.png` (128×48) and `sprites/avatar-wave.png` (128×48).
+- `sprites/dust.png` 32×8: dust puff, 4 frames of 8×8.
 
 ### 1b. Portrait: `sprites/portrait.png`
 
@@ -111,6 +113,39 @@ The old `torii.png` vignette is kept for reference but is no longer used in Read
 
 **Final art for the game (Phase 3)** also needs each building as a front-facing 3/4 sprite with a separate
 **door / interaction hotspot** layer, plus `*_light.png` additive glow masks for lanterns, neon and windows.
+
+## 3b. Pet kitsune
+
+`sprites/pet-idle.png` 176×32: 4 frames of 44×32 (tails sway, ear twitch, blink). An original chibi white kitsune with crimson-tipped tails. Sits at the avatar's left in Read mode and follows her in Explore mode.
+
+`sprites/pet-walk.png` 176×32: side-view trot, 4 frames of 44×32, facing right (mirrored for left). Short chibi legs (≈5 px), diagonal leg pairs alternate, tails sway, body bobs. Used while she moves; the front idle is used when she stops.
+
+## 3c. Explore-mode street (`world/{theme}/…`, Phase 2 test street)
+
+| File              | Size    | Notes                                                                                                                                        |
+| ----------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ground.png`      | 480×112 | back pavement (40) + tactile strip · curb (4) · road (52, centre dashes, wet reflections at night) · curb (4) · near pavement (12). Tileable |
+| `fg.png`          | 480×64  | foreground bush silhouettes, parallax 1.25. Tileable                                                                                         |
+| `lamp.png`        | 16×88   | street lamp, foot at bottom-centre                                                                                                           |
+| `bench.png`       | 40×24   |                                                                                                                                              |
+| `vending.png`     | 26×48   | lit panel at evening/night                                                                                                                   |
+| `tree.png`        | 72×104  | sakura in a stone planter                                                                                                                    |
+| `world/light.png` | 64×64   | white soft glow, tinted and added (blend `add`) in-engine                                                                                    |
+
+## 3d. Town additions (Phase 3)
+
+| File                                              | Size    | Notes                                                                           |
+| ------------------------------------------------- | ------- | ------------------------------------------------------------------------------- |
+| `world/{theme}/shrine-ground.png`                 | 480×112 | grass verge · gravel bed · 3 courses of stone slabs (sandō). Tileable           |
+| `world/{theme}/ground-seam.png`                   | 48×112  | dithered blend street → shrine ground, drawn over the segment boundary          |
+| `world/{theme}/bamboo.png`                        | 56×200  | tall bamboo grove standing on the street/shrine seam                            |
+| `world/{theme}/toro.png`                          | 16×38   | stone lantern (window lit at evening/night)                                     |
+| `world/{theme}/departures.png`                    | 60×56   | departures board on posts (Contact links)                                       |
+| `world/cabinet-{vermilion,cyan,moss,magenta}.png` | 26×46   | arcade cabinets, one per project colour. Numbers come from content, not the art |
+| `world/keycap.png`                                | 26×13   | "E" prompt, 2 frames of 13×13                                                   |
+| `world/bubble.png`                                | 18×11   | "!" over the avatar, 2 frames of 9×11                                           |
+
+The shrine segment reuses `read/{theme}/shrine-far.png`, `shrine-mid.png` and `torii-gate.png`; journey gates are tinted grey until lit.
 
 ## 4. Tech-logo icons (`icons/{iconKey}.png`)
 

@@ -254,7 +254,7 @@ function bamboo(img: Img, p: Pal, t: Theme, x0: number, w: number, groundY: numb
   }
 }
 
-function toro(img: Img, p: Pal, t: Theme, x: number, ground: number) {
+export function toro(img: Img, p: Pal, t: Theme, x: number, ground: number) {
   const stone = t === "night" ? "#4A4E72" : t === "evening" ? "#7A6A78" : "#A7A39A";
   const sh = mix(stone, "#000000", 0.3);
   const hi = mix(stone, "#FFFFFF", 0.25);

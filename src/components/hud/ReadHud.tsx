@@ -1,12 +1,13 @@
 "use client";
 /**
  * Read-mode HUD: a sticky "train line" route map (section nav), the time-of-day
- * toggle and the always-visible resume button. The active stop follows scroll.
+ * toggle, the Explore-mode switch and the always-visible resume button. The active stop follows scroll.
  */
 import { useEffect, useState } from "react";
 import { useAppStore, hydrateStoreFromDom } from "@/store/useAppStore";
 import { PixelIcon } from "@/components/ui-kit/PixelIcon";
-import { profile, type ThemeName } from "@/content/profile";
+import { profile } from "@/content/profile";
+import { ThemeToggle } from "./ThemeToggle";
 
 export const STOPS = [
   { id: "about", en: "About", jp: "自己紹介" },
@@ -17,15 +18,8 @@ export const STOPS = [
   { id: "contact", en: "Contact", jp: "連絡" },
 ] as const;
 
-const THEME_BTNS: { t: ThemeName; icon: "sun" | "sunset" | "moon"; label: string }[] = [
-  { t: "day", icon: "sun", label: "Day" },
-  { t: "evening", icon: "sunset", label: "Evening" },
-  { t: "night", icon: "moon", label: "Night" },
-];
-
 export function ReadHud() {
-  const theme = useAppStore((s) => s.theme);
-  const setTheme = useAppStore((s) => s.setTheme);
+  const setMode = useAppStore((s) => s.setMode);
   const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
@@ -72,22 +66,15 @@ export function ReadHud() {
       </nav>
 
       <div className="hud__tools">
-        <div role="radiogroup" aria-label="Time of day" className="hud__theme">
-          {THEME_BTNS.map((b) => (
-            <button
-              key={b.t}
-              type="button"
-              role="radio"
-              aria-checked={theme === b.t}
-              className="hud__theme-btn"
-              onClick={() => setTheme(b.t)}
-              title={b.label}
-            >
-              <PixelIcon name={b.icon} size={24} />
-              <span className="sr-only">{b.label}</span>
-            </button>
-          ))}
-        </div>
+        <button
+          type="button"
+          className="px-btn px-btn--sm px-btn--ghost hud__explore"
+          onClick={() => setMode("explore")}
+        >
+          <PixelIcon name="sparkle" size={16} />
+          Explore
+        </button>
+        <ThemeToggle />
         {resume ? (
           <a className="px-btn px-btn--sm" href={resume} download>
             <PixelIcon name="download" size={16} />
