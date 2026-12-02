@@ -1,0 +1,273 @@
+/*
+ * Layered pixel scenes (Read-mode banners). Layers are tileable 480 px strips,
+ * drawn at an integer scale --s, bottom-anchored. Only the active theme's
+ * images are requested (urls come from tokens.css).
+ */
+.scene {
+  --h: 160; /* internal height in art pixels */
+  position: relative;
+  height: calc(var(--h) * 1px * var(--s));
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg);
+  image-rendering: pixelated;
+}
+.scene__layer {
+  position: absolute;
+  /* bleed past the edges so scroll-parallax drift never exposes a gap */
+  inset: auto calc(-64px * var(--s)) 0 calc(-64px * var(--s));
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  image-rendering: pixelated;
+  will-change: transform;
+  pointer-events: none;
+}
+.scene__sky {
+  inset: 0;
+  left: 0;
+  right: 0;
+  background-image: var(--art-sky);
+  background-size: calc(480px * var(--s)) calc(270px * var(--s));
+  background-position: 0 0;
+  animation: sky-drift 240s steps(240) infinite;
+}
+@keyframes sky-drift {
+  to {
+    background-position-x: calc(-480px * var(--s));
+  }
+}
+.scene__far {
+  height: calc(160px * var(--s));
+  bottom: calc(var(--ground, 28) * 1px * var(--s) + 10px * var(--s));
+  background-image: var(--art-far);
+  background-size: calc(960px * var(--s)) calc(160px * var(--s));
+}
+.scene__mid {
+  height: calc(150px * var(--s));
+  bottom: calc(var(--ground, 28) * 1px * var(--s) - 2px * var(--s));
+  background-image: var(--art-mid);
+  background-size: calc(480px * var(--s)) calc(150px * var(--s));
+}
+.scene__ground {
+  height: calc(28px * var(--s));
+  background-size: calc(480px * var(--s)) calc(28px * var(--s));
+}
+[data-theme="day"] .scene__ground {
+  background-image: url("/assets/read/day/ground.png");
+}
+[data-theme="evening"] .scene__ground {
+  background-image: url("/assets/read/evening/ground.png");
+}
+[data-theme="night"] .scene__ground {
+  background-image: url("/assets/read/night/ground.png");
+}
+/* Shrine-lake variant (Journey, Achievements): same layer contract, different art */
+.scene--shrine .scene__far {
+  background-image: var(--art-shrine-far);
+}
+.scene--shrine .scene__mid {
+  background-image: var(--art-shrine-mid);
+}
+.scene--shrine .scene__ground {
+  background-image: var(--art-shrine-ground);
+}
+.scene__platform {
+  height: calc(40px * var(--s));
+  background-size: calc(480px * var(--s)) calc(40px * var(--s));
+}
+[data-theme="day"] .scene__platform {
+  background-image: url("/assets/read/day/platform.png");
+}
+[data-theme="evening"] .scene__platform {
+  background-image: url("/assets/read/evening/platform.png");
+}
+[data-theme="night"] .scene__platform {
+  background-image: url("/assets/read/night/platform.png");
+}
+
+/* Sun / moon */
+.scene__celestial {
+  position: absolute;
+  top: calc(18px * var(--s));
+  right: 12%;
+  width: calc(40px * var(--s));
+  height: calc(40px * var(--s));
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+[data-theme="day"] .scene__celestial {
+  background-image: url("/assets/read/day/celestial.png");
+}
+[data-theme="evening"] .scene__celestial {
+  width: calc(56px * var(--s));
+  height: calc(56px * var(--s));
+  top: calc(50px * var(--s));
+  background-image: url("/assets/read/evening/celestial.png");
+}
+[data-theme="night"] .scene__celestial {
+  background-image: url("/assets/read/night/celestial.png");
+}
+
+/* Props: decorative, themed via --art-* custom properties (one image per theme). */
+.prop {
+  position: absolute;
+  bottom: calc(var(--ground, 28) * 1px * var(--s) - 6px * var(--s));
+  width: calc(var(--w) * 1px * var(--s));
+  height: calc(var(--ph) * 1px * var(--s));
+  background: var(--art) 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* Animated avatar sprite (strip of 4 frames, 32×48 each).
+   Two background layers: the sprite strip on top, a flat ellipse ground shadow underneath. */
+.sprite {
+  position: absolute;
+  width: calc(32px * var(--s));
+  height: calc(48px * var(--s));
+  background-image: var(--sprite), radial-gradient(ellipse 30% 4% at 50% 95%, var(--shadow) 96%, transparent 100%);
+  background-repeat: no-repeat;
+  background-size:
+    calc(128px * var(--s)) calc(48px * var(--s)),
+    100% 100%;
+  image-rendering: pixelated;
+  animation: sprite4 var(--dur, 1s) steps(4) infinite;
+}
+.sprite--idle {
+  --sprite: url("/assets/sprites/avatar-idle.png");
+  --dur: 1.1s;
+}
+.sprite--wave {
+  --sprite: url("/assets/sprites/avatar-wave.png");
+  --dur: 0.6s;
+}
+@keyframes sprite4 {
+  to {
+    background-position-x: calc(-128px * var(--s)), 0;
+  }
+}
+/* Pet kitsune: sits at the avatar's left, moves/hides with her (strip of 4 frames, 44×32 each) */
+.pet {
+  position: absolute;
+  left: calc(-40px * var(--s));
+  bottom: calc(1px * var(--s));
+  width: calc(44px * var(--s));
+  height: calc(32px * var(--s));
+  background-image:
+    url("/assets/sprites/pet-idle.png"), radial-gradient(ellipse 22% 5% at 50% 96%, var(--shadow) 96%, transparent 100%);
+  background-repeat: no-repeat;
+  background-size:
+    calc(176px * var(--s)) calc(32px * var(--s)),
+    100% 100%;
+  image-rendering: pixelated;
+  animation: pet4 1.2s steps(4) infinite;
+  pointer-events: none;
+}
+@keyframes pet4 {
+  to {
+    background-position-x: calc(-176px * var(--s)), 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pet {
+    animation: none;
+  }
+}
+
+/* the train passes in front of the avatar (she stands back on the platform) */
+.prop--train {
+  z-index: 1;
+}
+
+/* Steam particles (ramen) */
+.steam {
+  position: absolute;
+  width: calc(2px * var(--s));
+  height: calc(2px * var(--s));
+  background: #ffffffaa;
+  animation: steam 2.4s steps(12) infinite;
+  pointer-events: none;
+}
+@keyframes steam {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(calc(2px * var(--s)), calc(-14px * var(--s)));
+  }
+  100% {
+    transform: translate(calc(-1px * var(--s)), calc(-30px * var(--s)));
+    opacity: 0;
+  }
+}
+
+/* Drifting petals (day/evening) & rain (night): decorative, CSS-only */
+.petal {
+  position: absolute;
+  top: -10px;
+  width: calc(3px * var(--s));
+  height: calc(2px * var(--s));
+  background: var(--c-sakura);
+  box-shadow: calc(1px * var(--s)) calc(1px * var(--s)) 0 0 #de86ac;
+  animation: petal var(--t, 9s) linear infinite;
+  animation-delay: var(--d, 0s);
+  pointer-events: none;
+}
+[data-theme="night"] .petal {
+  width: 1px;
+  height: calc(6px * var(--s));
+  background: #7feffa66;
+  box-shadow: none;
+  animation-duration: 1.1s;
+}
+@keyframes petal {
+  0% {
+    transform: translate(0, 0) rotate(0);
+  }
+  100% {
+    transform: translate(calc(-60px * var(--s)), calc(var(--fall, 200) * 1px * var(--s))) rotate(540deg);
+  }
+}
+[data-theme="night"] .petal {
+  animation-name: rain;
+}
+@keyframes rain {
+  to {
+    transform: translate(calc(-12px * var(--s)), calc(var(--fall, 200) * 1px * var(--s)));
+  }
+}
+
+/* Lights that switch on in evening/night (staggered by GSAP on theme change) */
+.lamp-glow {
+  position: absolute;
+  width: calc(var(--r, 24) * 2px * var(--s));
+  height: calc(var(--r, 24) * 2px * var(--s));
+  margin: calc(var(--r, 24) * -1px * var(--s)) 0 0 calc(var(--r, 24) * -1px * var(--s));
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+[data-theme="evening"] .lamp-glow,
+[data-theme="night"] .lamp-glow {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene__sky,
+  .sprite,
+  .steam,
+  .petal {
+    animation: none !important;
+  }
+  .petal,
+  .steam {
+    display: none;
+  }
+}

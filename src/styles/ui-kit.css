@@ -1,0 +1,261 @@
+/*
+ * Pixel UI kit (DOM). Everything is built from the --u pixel unit so borders
+ * stay crisp at every breakpoint. Panels use "notched" box-shadow frames
+ * (the DOM equivalent of the game's 9-slice textures, but theme-able via tokens).
+ */
+
+/* ---------- Panel ---------- */
+.px-panel {
+  --pf: var(--edge); /* frame */
+  --ph: var(--hi); /* inner highlight */
+  --pl: var(--lo); /* inner lowlight */
+  position: relative;
+  background: var(--surface);
+  color: var(--text);
+  margin: var(--u);
+  box-shadow:
+    0 calc(var(--u) * -1) 0 0 var(--pf),
+    0 var(--u) 0 0 var(--pf),
+    calc(var(--u) * -1) 0 0 0 var(--pf),
+    var(--u) 0 0 0 var(--pf),
+    inset var(--u) var(--u) 0 0 var(--ph),
+    inset calc(var(--u) * -1) calc(var(--u) * -1) 0 0 var(--pl),
+    calc(var(--u) * 2) calc(var(--u) * 3) 0 0 var(--shadow);
+}
+.px-panel--sunk {
+  background: var(--surface-sunk);
+  --ph: var(--lo);
+  --pl: var(--hi);
+}
+.px-panel--alt {
+  background: var(--surface-2);
+}
+/* double frame: wood border around the panel (dialogue boxes, signs) */
+.px-frame {
+  position: relative;
+  background: var(--surface);
+  color: var(--text);
+  border: calc(var(--u) * 2) solid var(--sign);
+  margin: calc(var(--u) * 2);
+  box-shadow:
+    0 calc(var(--u) * -1) 0 0 var(--edge),
+    0 var(--u) 0 0 var(--edge),
+    calc(var(--u) * -1) 0 0 0 var(--edge),
+    var(--u) 0 0 0 var(--edge),
+    inset 0 0 0 var(--u) var(--edge),
+    inset calc(var(--u) * 2) calc(var(--u) * 2) 0 0 var(--hi),
+    calc(var(--u) * 2) calc(var(--u) * 3) 0 0 var(--shadow);
+}
+
+/* ---------- Buttons (2-frame press) ---------- */
+.px-btn {
+  --bf: var(--edge);
+  --bb: var(--accent);
+  --bi: var(--accent-ink);
+  --bh: var(--accent-hi);
+  --bl: var(--accent-lo);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+  padding: calc(var(--u) * 4) calc(var(--u) * 8) calc(var(--u) * 5);
+  margin: var(--u);
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--bi);
+  background: var(--bb);
+  border: 0;
+  box-shadow:
+    0 calc(var(--u) * -1) 0 0 var(--bf),
+    0 var(--u) 0 0 var(--bf),
+    calc(var(--u) * -1) 0 0 0 var(--bf),
+    var(--u) 0 0 0 var(--bf),
+    inset var(--u) var(--u) 0 0 var(--bh),
+    inset 0 calc(var(--u) * -2) 0 0 var(--bl),
+    0 calc(var(--u) * 3) 0 0 var(--bf);
+  transform: translateY(0);
+  user-select: none;
+}
+.px-btn:hover {
+  --bb: var(--bh);
+}
+.px-btn:active,
+.px-btn[aria-pressed="true"] {
+  /* frame 2: pressed */
+  transform: translateY(calc(var(--u) * 2));
+  box-shadow:
+    0 calc(var(--u) * -1) 0 0 var(--bf),
+    0 var(--u) 0 0 var(--bf),
+    calc(var(--u) * -1) 0 0 0 var(--bf),
+    var(--u) 0 0 0 var(--bf),
+    inset var(--u) var(--u) 0 0 var(--bl),
+    0 var(--u) 0 0 var(--bf);
+}
+.px-btn--ghost {
+  --bb: var(--surface);
+  --bi: var(--text);
+  --bh: var(--surface-2);
+  --bl: var(--lo);
+}
+.px-btn--sm {
+  font-size: 16px;
+  padding: calc(var(--u) * 2) calc(var(--u) * 5) calc(var(--u) * 3);
+}
+.px-btn[disabled],
+.px-btn[aria-disabled="true"] {
+  --bb: var(--surface-sunk);
+  --bi: var(--text-muted);
+  --bh: var(--surface-sunk);
+  --bl: var(--lo);
+  cursor: not-allowed;
+}
+
+/* ---------- Focus ring (pixel, notched) ---------- */
+:focus-visible {
+  outline: calc(var(--u) * 2) solid var(--focus);
+  outline-offset: calc(var(--u) * 2);
+}
+.px-btn:focus-visible {
+  outline-offset: calc(var(--u) * 3);
+}
+
+/* ---------- Scrollbars ---------- */
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface-sunk);
+  box-shadow: inset 2px 0 0 var(--edge);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  box-shadow:
+    inset 0 0 0 2px var(--edge),
+    inset 4px 4px 0 0 var(--accent-hi);
+}
+::-webkit-scrollbar-corner {
+  background: var(--surface-sunk);
+}
+
+/* ---------- Chips / badges / keycaps ---------- */
+.px-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  padding: var(--u) calc(var(--u) * 3);
+  font-family: var(--font-mini);
+  font-size: 16px;
+  line-height: 16px;
+  color: var(--text);
+  background: var(--surface-2);
+  box-shadow:
+    0 calc(var(--u) * -1) 0 0 var(--edge),
+    0 var(--u) 0 0 var(--edge),
+    calc(var(--u) * -1) 0 0 0 var(--edge),
+    var(--u) 0 0 0 var(--edge);
+  margin: var(--u);
+}
+.px-chip img {
+  width: 16px;
+  height: 16px;
+}
+.px-badge {
+  display: inline-block;
+  padding: var(--u) calc(var(--u) * 3);
+  font-family: var(--font-mini);
+  font-size: 16px;
+  line-height: 16px;
+  color: var(--accent-2-ink);
+  background: var(--accent-2);
+  box-shadow:
+    0 calc(var(--u) * -1) 0 0 var(--edge),
+    0 var(--u) 0 0 var(--edge),
+    calc(var(--u) * -1) 0 0 0 var(--edge),
+    var(--u) 0 0 0 var(--edge);
+  margin: var(--u);
+}
+.px-badge--live {
+  background: var(--ok);
+  color: var(--surface);
+}
+.px-badge--live::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  vertical-align: 2px;
+  background: currentColor;
+  animation: blink-step 1s steps(2) infinite;
+}
+@keyframes blink-step {
+  50% {
+    opacity: 0;
+  }
+}
+.px-key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  font-family: var(--font-mini);
+  font-size: 16px;
+  color: var(--text);
+  background: var(--surface);
+  box-shadow:
+    0 -2px 0 0 var(--edge),
+    0 2px 0 0 var(--edge),
+    -2px 0 0 0 var(--edge),
+    2px 0 0 0 var(--edge),
+    inset 0 -4px 0 0 var(--lo);
+}
+
+/* ---------- Japanese label ---------- */
+.jp {
+  font-family: var(--font-jp);
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+.jp-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+/* ---------- Pixel heading sizes (integer px only) ---------- */
+.t-pixel-16 {
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  line-height: 24px;
+}
+.t-pixel-24 {
+  font-family: var(--font-pixel);
+  font-size: 24px;
+  line-height: 32px;
+}
+.t-pixel-32 {
+  font-family: var(--font-pixel);
+  font-size: 32px;
+  line-height: 40px;
+}
+.t-pixel-48 {
+  font-family: var(--font-pixel);
+  font-size: 48px;
+  line-height: 56px;
+}
+@media (min-width: 768px) {
+  .md\:t-pixel-48 {
+    font-size: 48px;
+    line-height: 56px;
+  }
+  .md\:t-pixel-64 {
+    font-size: 64px;
+    line-height: 72px;
+  }
+}

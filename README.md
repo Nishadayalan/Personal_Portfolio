@@ -1,0 +1,58 @@
+# NISHA.EXE — Pixel Japan
+
+A portfolio for **Nisha D** (full-stack developer) built as a small walkable Japanese neighbourhood in
+32-bit-era pixel art, with a fast, accessible **Read mode** that is always available.
+
+> Status: **Phase 1 complete.** Scaffold, content model, three themes, pixel UI kit, complete Read mode and the contact API.
+> Explore mode (PixiJS world) arrives in Phases 2–3.
+
+## Quick start
+
+```bash
+npm install
+cp .env.example .env.local   # fill in RESEND_API_KEY + CONTACT_TO_EMAIL to test the contact form
+npm run dev                  # http://localhost:3000
+```
+
+Works the same on Windows, macOS and Linux (no bash-only scripts).
+
+## Scripts
+
+| Script                                 | What it does                                                                          |
+| -------------------------------------- | ------------------------------------------------------------------------------------- |
+| `npm run dev` / `build` / `start`      | Next.js dev / production build / serve                                                |
+| `npm run lint` · `typecheck` · `check` | ESLint · `tsc --noEmit` · both + contrast check                                       |
+| `npm run format`                       | Prettier                                                                              |
+| `npm run art`                          | Regenerate all placeholder pixel art into `public/assets` (+ favicon/OG in `src/app`) |
+| `npm run palette`                      | Re-measure palettes from `references/` → `docs/palettes.json` (dev only)              |
+| `npm run contrast`                     | WCAG AA check of every text/surface token pair in all three themes                    |
+
+## Environment variables
+
+| Name                   | Required         | Purpose                                              |
+| ---------------------- | ---------------- | ---------------------------------------------------- |
+| `RESEND_API_KEY`       | for contact form | Resend API key (free tier)                           |
+| `CONTACT_TO_EMAIL`     | for contact form | inbox that receives letters                          |
+| `CONTACT_FROM_EMAIL`   | optional         | verified sender. Defaults to `onboarding@resend.dev` |
+| `NEXT_PUBLIC_SITE_URL` | recommended      | production URL for canonical / OG / sitemap          |
+
+## Deploy (Vercel)
+
+Import the repo, set the env vars above, deploy. No other config needed.
+
+## Where things live
+
+```
+src/content/profile.ts     ← all content (single source of truth for Read + Explore)
+src/styles/tokens.css      ← day / evening / night design tokens
+src/styles/ui-kit.css      ← pixel panels, buttons, focus rings, scrollbars
+src/components/read-mode/  ← sections (server components) + small client islands
+src/components/hud/        ← sticky train-line nav, theme toggle, resume button
+src/app/api/contact/       ← Resend route handler (zod, honeypot, rate limit)
+src/assets/manifest.ts     ← every asset path + pixel size
+scripts/art/               ← programmatic placeholder art generator
+docs/                      ← ART_SPEC, CREDITS, DECISIONS, TODO
+```
+
+To swap in final art, replace a PNG in `public/assets/` with one of the same size (see `docs/ART_SPEC.md`).
+Don't re-run `npm run art` afterwards, or it will overwrite your files.

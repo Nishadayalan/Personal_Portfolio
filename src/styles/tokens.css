@@ -1,0 +1,196 @@
+/*
+ * Theme tokens. Three hand-tuned themes derived from the reference masters
+ * (see docs/palettes.json + docs/DECISIONS.md):
+ *   day     ← 01_day_sakura_riverside   (pale cyan sky, washi panels, vermilion)
+ *   evening ← 06/07 Kyoto street + ramen shop (plum dusk, lantern amber, peach)
+ *   night   ← 12 moonlit alley + 10/11 neon (indigo, moon cream, neon cyan/magenta)
+ * Every text/surface pair is checked for WCAG AA by `npm run contrast`.
+ */
+
+:root {
+  /* Brand constants (from the brief) */
+  --c-sakura: #f6a9c4;
+  --c-sky: #8ed6f5;
+  --c-vermilion: #e2463a;
+  --c-amber: #ffb648;
+  --c-wood: #6e3b2a;
+  --c-moss: #4e8f4a;
+  --c-indigo: #1a1542;
+  --c-ink: #0d0a1f;
+  --c-magenta: #ff3ea5;
+  --c-cyan: #35e3f2;
+  --c-moon: #fff1c9;
+
+  /* Pixel unit: every UI border/offset is a multiple of this. Integer steps only. */
+  --u: 2px;
+  --theme-fade: 1200ms;
+}
+@media (min-width: 1680px) {
+  :root {
+    --u: 3px;
+  }
+}
+@media (min-width: 2400px) {
+  :root {
+    --u: 4px;
+  }
+}
+
+/* ---------------- DAY ---------------- */
+:root,
+[data-theme="day"] {
+  color-scheme: light;
+  --bg: #b7e5f1;
+  --bg-deep: #9ed3e8;
+  --bg-band: #d0ecf2;
+  --surface: #fff8ee;
+  --surface-2: #f3e6d6;
+  --surface-sunk: #e8d7c4;
+  --edge: #1b2737;
+  --hi: #ffffff;
+  --lo: #d2bba5;
+  --text: #1b2737;
+  --text-muted: #42536a;
+  --accent: #c2352b;
+  --accent-hi: #cc3a2f;
+  --accent-lo: #8e2219;
+  --accent-ink: #ffffff;
+  --accent-2: #f6a9c4;
+  --accent-2-ink: #1b2737;
+  --link: #1d5a86;
+  --focus: #c2352b;
+  --glow: rgba(255, 255, 255, 0);
+  --shadow: rgba(27, 39, 55, 0.28);
+  --sign: #6e3b2a;
+  --sign-ink: #fff1c9;
+  --cab-vermilion: #c2352b;
+  --cab-cyan: #1f7fa3;
+  --cab-moss: #3f7a3c;
+  --cab-magenta: #b8346f;
+  --ok: #2e6b2b;
+  --err: #a32418;
+}
+
+/* ---------------- EVENING ---------------- */
+[data-theme="evening"] {
+  color-scheme: dark;
+  --bg: #27232e;
+  --bg-deep: #1a1620;
+  --bg-band: #363445;
+  --surface: #3a2c3a;
+  --surface-2: #4a3644;
+  --surface-sunk: #2a1f2a;
+  --edge: #0d0a12;
+  --hi: #8d6a7b;
+  --lo: #1e1620;
+  --text: #fadfb9;
+  --text-muted: #e0bc9e;
+  --accent: #ffb648;
+  --accent-hi: #ffd08a;
+  --accent-lo: #b8743a;
+  --accent-ink: #27232e;
+  --accent-2: #f6a467;
+  --accent-2-ink: #27232e;
+  --link: #ffcf86;
+  --focus: #ffb648;
+  --glow: rgba(255, 182, 72, 0.35);
+  --shadow: rgba(6, 4, 10, 0.5);
+  --sign: #b25041;
+  --sign-ink: #fff1c9;
+  --cab-vermilion: #b25041;
+  --cab-cyan: #3c6c86;
+  --cab-moss: #4e7a45;
+  --cab-magenta: #8d4a6e;
+  --ok: #a8d98a;
+  --err: #ff9c8a;
+}
+
+/* ---------------- NIGHT ---------------- */
+[data-theme="night"] {
+  color-scheme: dark;
+  --bg: #0d0a1f;
+  --bg-deep: #070417;
+  --bg-band: #1b2242;
+  --surface: #1a1542;
+  --surface-2: #241e5a;
+  --surface-sunk: #110e2e;
+  --edge: #05030f;
+  --hi: #494d81;
+  --lo: #0c0d24;
+  --text: #fff1c9;
+  --text-muted: #c9c3e6;
+  --accent: #35e3f2;
+  --accent-hi: #9af4fb;
+  --accent-lo: #178a96;
+  --accent-ink: #0d0a1f;
+  --accent-2: #ff3ea5;
+  --accent-2-ink: #0d0a1f;
+  --link: #7feffa;
+  --focus: #ff3ea5;
+  --glow: rgba(53, 227, 242, 0.45);
+  --shadow: rgba(0, 0, 0, 0.55);
+  --sign: #ff3ea5;
+  --sign-ink: #0d0a1f;
+  --cab-vermilion: #c2352b;
+  --cab-cyan: #0f7a89;
+  --cab-moss: #2f7a4c;
+  --cab-magenta: #c0237c;
+  --ok: #8ff0a4;
+  --err: #ff8fae;
+}
+
+/* Theme-specific art (only the active theme's images are fetched). */
+[data-theme="day"] {
+  --art-sky: url("/assets/read/day/sky.png");
+  --art-far: url("/assets/read/day/far.png");
+  --art-mid: url("/assets/read/day/mid.png");
+  --art-noren: url("/assets/read/day/noren.png");
+  --art-station: url("/assets/read/day/station.png");
+  --art-train: url("/assets/read/day/train.png");
+  --art-ramenya: url("/assets/read/day/ramenya.png");
+  --art-arcade: url("/assets/read/day/arcade.png");
+  --art-techshop: url("/assets/read/day/techshop.png");
+  --art-torii: url("/assets/read/day/torii.png");
+  --art-ema: url("/assets/read/day/ema.png");
+  --art-postbox: url("/assets/read/day/postbox.png");
+  --art-shrine-far: url("/assets/read/day/shrine-far.png");
+  --art-shrine-mid: url("/assets/read/day/shrine-mid.png");
+  --art-shrine-ground: url("/assets/read/day/shrine-ground.png");
+  --art-torii-gate: url("/assets/read/day/torii-gate.png");
+}
+[data-theme="evening"] {
+  --art-sky: url("/assets/read/evening/sky.png");
+  --art-far: url("/assets/read/evening/far.png");
+  --art-mid: url("/assets/read/evening/mid.png");
+  --art-noren: url("/assets/read/evening/noren.png");
+  --art-station: url("/assets/read/evening/station.png");
+  --art-train: url("/assets/read/evening/train.png");
+  --art-ramenya: url("/assets/read/evening/ramenya.png");
+  --art-arcade: url("/assets/read/evening/arcade.png");
+  --art-techshop: url("/assets/read/evening/techshop.png");
+  --art-torii: url("/assets/read/evening/torii.png");
+  --art-ema: url("/assets/read/evening/ema.png");
+  --art-postbox: url("/assets/read/evening/postbox.png");
+  --art-shrine-far: url("/assets/read/evening/shrine-far.png");
+  --art-shrine-mid: url("/assets/read/evening/shrine-mid.png");
+  --art-shrine-ground: url("/assets/read/evening/shrine-ground.png");
+  --art-torii-gate: url("/assets/read/evening/torii-gate.png");
+}
+[data-theme="night"] {
+  --art-sky: url("/assets/read/night/sky.png");
+  --art-far: url("/assets/read/night/far.png");
+  --art-mid: url("/assets/read/night/mid.png");
+  --art-noren: url("/assets/read/night/noren.png");
+  --art-station: url("/assets/read/night/station.png");
+  --art-train: url("/assets/read/night/train.png");
+  --art-ramenya: url("/assets/read/night/ramenya.png");
+  --art-arcade: url("/assets/read/night/arcade.png");
+  --art-techshop: url("/assets/read/night/techshop.png");
+  --art-torii: url("/assets/read/night/torii.png");
+  --art-ema: url("/assets/read/night/ema.png");
+  --art-postbox: url("/assets/read/night/postbox.png");
+  --art-shrine-far: url("/assets/read/night/shrine-far.png");
+  --art-shrine-mid: url("/assets/read/night/shrine-mid.png");
+  --art-shrine-ground: url("/assets/read/night/shrine-ground.png");
+  --art-torii-gate: url("/assets/read/night/torii-gate.png");
+}
