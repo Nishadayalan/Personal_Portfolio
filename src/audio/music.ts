@@ -13,6 +13,13 @@
  * The melody voice (sine + soft triangle an octave up, gentle vibrato) runs through a
  * feedback echo; the whole mix sits under a warm low-pass so nothing is harsh.
  * Notes are scheduled a little ahead with a look-ahead timer (steady timing even if frames drop).
+ *
+ * Smoothness rules:
+ *  - a theme change fades the music out (~0.4 s), then restarts the new tune from its first note
+ *    at the new tempo, fading back in: no waiting, no clashing keys
+ *  - if the timer stalls (background tab, busy main thread) missed notes are dropped, never
+ *    played in a burst
+ *  - every voice fully fades before it is stopped (no clicks); stop() fades instead of cutting
  */
 import type { ThemeName } from "@/content/profile";
 
@@ -172,11 +179,14 @@ function index(phrase: Phrase): Map<number, [number, number]> {
 
 export class Music {
   private master: GainNode;
+  /** theme-change fader (separate from master so ducking / start / stop don't fight it) */
+  private fader: GainNode;
   private filter: BiquadFilterNode;
   private layers = {} as Record<Layer, GainNode>;
   private noise: AudioBuffer;
   private preset: Preset;
-  private nextPreset: Preset | null = null;
+  private pending: Preset | null = null;
+  private switchAt = 0;
   private tune: Map<number, [number, number]>[];
   private area: MusicArea = "read";
   private step = 0; // 16th-note counter
@@ -196,7 +206,9 @@ export class Music {
     this.filter.type = "lowpass";
     this.filter.frequency.value = WARM_CUTOFF;
     this.filter.Q.value = 0.3;
-    this.master.connect(this.filter).connect(out);
+    this.fader = ctx.createGain();
+    this.fader.gain.value = 1;
+    this.master.connect(this.fader).connect(this.filter).connect(out);
 
     for (const l of Object.keys(LAYER_VOL) as Layer[]) {
       const g = ctx.createGain();
@@ -226,26 +238,63 @@ export class Music {
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   }
 
+  get playing() {
+    return this.timer !== null;
+  }
+
   start() {
     if (this.timer !== null) return;
-    this.nextTime = this.ctx.currentTime + 0.1;
+    const now = this.ctx.currentTime;
+    if (this.pending) this.adopt(this.pending); // a theme chosen while stopped: start in it directly
+    this.nextTime = now + 0.1;
     this.step = 0;
     this.applyMix(0.01);
-    this.master.gain.cancelScheduledValues(this.ctx.currentTime);
-    this.master.gain.setTargetAtTime(1, this.ctx.currentTime, 1.2); // slow, gentle fade-in
+    this.fader.gain.cancelScheduledValues(now);
+    this.fader.gain.setValueAtTime(1, now);
+    this.master.gain.cancelScheduledValues(now);
+    this.master.gain.setValueAtTime(this.master.gain.value, now);
+    this.master.gain.setTargetAtTime(1, now, 1.2); // slow, gentle fade-in
     this.timer = window.setInterval(() => this.schedule(), TICK_MS);
   }
 
+  /** fade out (≈0.6 s) and stop scheduling */
   stop() {
     if (this.timer === null) return;
     window.clearInterval(this.timer);
     this.timer = null;
-    this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.2);
+    const now = this.ctx.currentTime;
+    this.master.gain.cancelScheduledValues(now);
+    this.master.gain.setValueAtTime(this.master.gain.value, now);
+    this.master.gain.setTargetAtTime(0, now, 0.15);
   }
 
-  /** change key / tempo / melody at the next phrase start */
+  /** after the tab comes back: continue from "now" instead of catching up */
+  resync() {
+    if (this.timer !== null) this.nextTime = this.ctx.currentTime + 0.05;
+  }
+
+  /** switch key / tempo / melody: quick fade-out, then the new tune starts fresh */
   setTheme(theme: ThemeName) {
-    this.nextPreset = PRESETS[theme];
+    const next = PRESETS[theme];
+    if (next === (this.pending ?? this.preset)) return;
+    if (this.timer === null) {
+      this.pending = next; // applied on the next start()
+      return;
+    }
+    const now = this.ctx.currentTime;
+    if (!this.pending) {
+      this.fader.gain.cancelScheduledValues(now);
+      this.fader.gain.setValueAtTime(this.fader.gain.value, now);
+      this.fader.gain.setTargetAtTime(0, now, 0.1); // ≈ silent after 0.4 s
+      this.switchAt = now + 0.45;
+    }
+    this.pending = next; // rapid clicks just retarget; the fade already running is reused
+  }
+
+  private adopt(p: Preset) {
+    this.preset = p;
+    this.tune = [index(p.melody), index(p.answer)];
+    this.pending = null;
   }
 
   /** crossfade instrument layers for the visitor's surroundings */
@@ -258,7 +307,12 @@ export class Music {
   /** dip + muffle the music while a dialogue / modal is open */
   duck(on: boolean) {
     const t = this.ctx.currentTime;
+    this.filter.frequency.cancelScheduledValues(t);
+    this.filter.frequency.setValueAtTime(this.filter.frequency.value, t);
     this.filter.frequency.setTargetAtTime(on ? 900 : WARM_CUTOFF, t, 0.15);
+    if (this.timer === null) return; // stopped: don't fade the master back up
+    this.master.gain.cancelScheduledValues(t);
+    this.master.gain.setValueAtTime(this.master.gain.value, t);
     this.master.gain.setTargetAtTime(on ? 0.45 : 1, t, 0.2);
   }
 
@@ -270,14 +324,21 @@ export class Music {
 
   // ---------------------------------------------------------------------------
   private schedule() {
-    const stepDur = 60 / this.preset.bpm / 4;
-    while (this.nextTime < this.ctx.currentTime + LOOKAHEAD) {
-      const s = this.step % 128; // an 8-bar tune: melody (4 bars) + answer (4 bars)
-      if (s === 0 && this.nextPreset) {
-        this.preset = this.nextPreset; // switch theme where the tune starts again
-        this.tune = [index(this.preset.melody), index(this.preset.answer)];
-        this.nextPreset = null;
+    const now = this.ctx.currentTime;
+    // stalled (background tab, long task): drop the missed notes rather than play them all at once
+    if (this.nextTime < now - 0.1) this.nextTime = now + 0.05;
+    while (this.nextTime < now + LOOKAHEAD) {
+      if (this.pending) {
+        if (this.switchAt > now + LOOKAHEAD) return; // fading out: wait in silence
+        this.adopt(this.pending);
+        this.step = 0;
+        this.nextTime = Math.max(this.nextTime, this.switchAt);
+        this.fader.gain.cancelScheduledValues(this.nextTime);
+        this.fader.gain.setValueAtTime(0, this.nextTime);
+        this.fader.gain.setTargetAtTime(1, this.nextTime, 0.35); // new tune fades in
       }
+      const stepDur = 60 / this.preset.bpm / 4; // per step: correct right after a tempo change
+      const s = this.step % 128; // an 8-bar tune: melody (4 bars) + answer (4 bars)
       this.playStep(s, this.nextTime, stepDur);
       this.nextTime += stepDur;
       this.step++;
@@ -363,7 +424,7 @@ export class Music {
     g.gain.setTargetAtTime(0, t + len * 0.75, len * 0.12);
     o.connect(f).connect(g).connect(this.layers.pad);
     o.start(t);
-    o.stop(t + len * 1.3);
+    o.stop(t + len * 1.6);
   }
 
   private bass(freq: number, t: number, len: number) {
@@ -421,7 +482,7 @@ export class Music {
     o.connect(g).connect(this.layers.flute);
     for (const src of [o, vib, n]) {
       src.start(t);
-      src.stop(t + len + 0.8);
+      src.stop(t + len * 1.6 + 0.5); // release has fully decayed by then (no click)
     }
   }
 

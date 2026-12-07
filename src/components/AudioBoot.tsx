@@ -16,18 +16,46 @@ export function markUserToggledSound() {
 
 export function AudioBoot() {
   useEffect(() => {
-    const s = useAppStore.getState();
-    audio.theme(s.theme);
-    if (s.sound) void audio.setEnabled(true);
-    return useAppStore.subscribe((now, prev) => {
+    audio.theme(useAppStore.getState().theme);
+
+    // Sound remembered as "on" from an earlier visit: browsers only allow audio after the
+    // visitor interacts, so start on their first click / key press (not during page load).
+    let armed = false;
+    const startOnGesture = () => {
+      disarm();
+      if (useAppStore.getState().sound) void audio.setEnabled(true);
+    };
+    const arm = () => {
+      if (armed) return;
+      armed = true;
+      window.addEventListener("pointerdown", startOnGesture, { once: true });
+      window.addEventListener("keydown", startOnGesture, { once: true });
+    };
+    const disarm = () => {
+      armed = false;
+      window.removeEventListener("pointerdown", startOnGesture);
+      window.removeEventListener("keydown", startOnGesture);
+    };
+    if (useAppStore.getState().sound) arm();
+
+    const unsub = useAppStore.subscribe((now, prev) => {
       if (now.sound !== prev.sound) {
-        void audio.setEnabled(now.sound, now.sound && userToggled);
+        if (now.sound && !userToggled)
+          arm(); // restored from storage (no click yet)
+        else {
+          disarm();
+          void audio.setEnabled(now.sound, now.sound && userToggled);
+        }
         userToggled = false;
       }
       if (now.theme !== prev.theme) audio.theme(now.theme);
       if (now.mode !== prev.mode && now.mode === "read") audio.area("read");
       if (now.openModal !== prev.openModal) audio.duck(now.openModal !== null);
     });
+    return () => {
+      disarm();
+      unsub();
+    };
   }, []);
   return null;
 }
