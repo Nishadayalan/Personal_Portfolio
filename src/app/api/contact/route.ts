@@ -63,7 +63,7 @@ export async function POST(request: Request) {
     return json(503, { ok: false, error: "The post office isn't open yet." });
   }
 
-  const from = process.env.CONTACT_FROM_EMAIL || "NISHA.EXE Post Box <onboarding@resend.dev>";
+  const from = process.env.CONTACT_FROM_EMAIL || "Nisha Post Box <onboarding@resend.dev>";
   const resend = new Resend(apiKey);
   const { error } = await resend.emails.send({
     from,

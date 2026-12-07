@@ -1,6 +1,6 @@
-import { achievements } from "@/content/profile";
 import { Section } from "./Section";
 import { SceneBanner } from "./SceneBanner";
+import { EmaPlaques } from "./EmaPlaques";
 
 export function Achievements() {
   return (
@@ -23,18 +23,7 @@ export function Achievements() {
         />
       }
     >
-      <ul className="ema">
-        {achievements.map((a, i) => (
-          <li key={a.id} className="ema__plaque" style={{ ["--i" as string]: i }}>
-            <span className="ema__string" aria-hidden="true" />
-            <article className="ema__wood">
-              <p className="ema__front t-pixel-16">{a.plaque}</p>
-              <h3 className="ema__title">{a.title}</h3>
-              <p className="ema__detail">{a.detail}</p>
-            </article>
-          </li>
-        ))}
-      </ul>
+      <EmaPlaques />
     </Section>
   );
 }

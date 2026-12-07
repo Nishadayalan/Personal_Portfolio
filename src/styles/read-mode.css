@@ -130,6 +130,24 @@
   border: 0;
   --pi2: var(--text-muted);
 }
+.hud__sound {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 36px;
+  color: var(--text-muted);
+  --pi2: var(--err);
+  background: var(--surface-sunk);
+  border: 0;
+  box-shadow: 0 0 0 2px var(--edge);
+}
+.hud__sound[aria-pressed="true"] {
+  color: var(--accent-ink);
+  background: var(--accent);
+  box-shadow:
+    0 0 0 2px var(--edge),
+    inset 0 -3px 0 0 var(--accent-lo);
+}
 .hud__theme-btn[aria-checked="true"] {
   color: var(--accent-ink);
   background: var(--accent);
@@ -1077,6 +1095,37 @@ main {
   }
   50% {
     transform: rotate(0.6deg);
+  }
+}
+.ema__plaque {
+  cursor:
+    url("/assets/ui/cursor-hand.png") 8 0,
+    pointer;
+}
+.ema__plaque.is-knocked {
+  animation: ema-knock 0.9s steps(12) both;
+}
+@keyframes ema-knock {
+  0% {
+    transform: rotate(0);
+  }
+  12% {
+    transform: rotate(9deg);
+  }
+  30% {
+    transform: rotate(-7deg);
+  }
+  48% {
+    transform: rotate(4deg);
+  }
+  66% {
+    transform: rotate(-2deg);
+  }
+  84% {
+    transform: rotate(1deg);
+  }
+  100% {
+    transform: rotate(0);
   }
 }
 @keyframes ema-swing {

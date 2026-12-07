@@ -4,11 +4,12 @@
  * src/content/profile.ts and reuses the Read-mode components, so both modes
  * always show the same thing.
  */
-import { about, achievements, journey, profile, projects } from "@/content/profile";
+import { about, journey, profile, projects } from "@/content/profile";
 import { Cabinet } from "@/components/read-mode/Projects";
 import { SkillShop } from "@/components/read-mode/SkillShop";
 import { ContactForm } from "@/components/read-mode/ContactForm";
 import { Departures } from "@/components/read-mode/Departures";
+import { EmaPlaques } from "@/components/read-mode/EmaPlaques";
 import type { Interactable } from "../zones/town";
 import { ExploreModal } from "./ExploreModal";
 import { GameDialogue } from "./GameDialogue";
@@ -58,18 +59,7 @@ export function PlaceView({ it, onClose }: { it: Interactable; onClose: () => vo
     case "ema":
       return (
         <ExploreModal title="Ema board · Achievements" titleJp="実績" onClose={onClose} wide>
-          <ul className="ema">
-            {achievements.map((a, n) => (
-              <li key={a.id} className="ema__plaque" style={{ ["--i" as string]: n }}>
-                <span className="ema__string" aria-hidden="true" />
-                <article className="ema__wood">
-                  <p className="ema__front t-pixel-16">{a.plaque}</p>
-                  <h3 className="ema__title">{a.title}</h3>
-                  <p className="ema__detail">{a.detail}</p>
-                </article>
-              </li>
-            ))}
-          </ul>
+          <EmaPlaques />
         </ExploreModal>
       );
 

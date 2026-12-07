@@ -1,4 +1,4 @@
-# NISHA.EXE — Pixel Japan
+# Nisha
 
 A portfolio for **Nisha D** (full-stack developer) built as a small walkable Japanese neighbourhood in
 32-bit-era pixel art, with a fast, accessible **Read mode** that is always available.
@@ -29,6 +29,7 @@ Works the same on Windows, macOS and Linux (no bash-only scripts).
 | `npm run format`                       | Prettier                                                                              |
 | `npm run art`                          | Regenerate all placeholder pixel art into `public/assets` (+ favicon/OG in `src/app`) |
 | `npm run palette`                      | Re-measure palettes from `references/` → `docs/palettes.json` (dev only)              |
+| `npm run audio`                        | Regenerate the synthesised sound effects into `public/assets/audio`                   |
 | `npm run contrast`                     | WCAG AA check of every text/surface token pair in all three themes                    |
 
 ## Environment variables

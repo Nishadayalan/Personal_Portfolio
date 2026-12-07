@@ -7,6 +7,8 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointer
 import { useAppStore, prefersReducedMotion, type PlaceId } from "@/store/useAppStore";
 import { journey, profile, RESUME_FILENAME } from "@/content/profile";
 import { ThemeToggle } from "@/components/hud/ThemeToggle";
+import { SoundToggle } from "@/components/hud/SoundToggle";
+import { audio } from "@/audio";
 import { PixelIcon } from "@/components/ui-kit/PixelIcon";
 import { Game } from "./engine/Game";
 import type { Interactable, InteractKind } from "./zones/town";
@@ -43,12 +45,14 @@ export default function ExploreMode() {
   const openPlace = useCallback((it: Interactable) => {
     openRef.current = it; // read synchronously by the game loop (isPaused)
     setOpen(it);
+    audio.sfx("open");
     useAppStore.getState().visit(PLACE_OF[it.kind]);
     useAppStore.getState().setOpenModal(it.id);
   }, []);
   const closePlace = useCallback(() => {
     openRef.current = null;
     setOpen(null);
+    audio.sfx("close");
     useAppStore.getState().setOpenModal(null);
     rootRef.current?.focus({ preventScroll: true });
   }, []);
@@ -68,6 +72,7 @@ export default function ExploreMode() {
       onGatePassed: (it) => {
         const j = journey.find((s) => s.id === it.ref);
         if (!j) return;
+        audio.sfx("bell");
         window.clearTimeout(toastTimer.current);
         setToast(`${j.date ? `${j.date} · ` : ""}${j.title}`);
         toastTimer.current = window.setTimeout(() => setToast(null), 3800);
@@ -119,6 +124,7 @@ export default function ExploreMode() {
               Resume
             </a>
           ) : null}
+          <SoundToggle />
           <ThemeToggle />
         </div>
       </div>

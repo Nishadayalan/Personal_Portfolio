@@ -21,7 +21,10 @@ companies' logos, used only to name the technologies listed in the resume. All t
 
 ## Audio
 
-None shipped yet (Phase 4). Every sound will be CC0 or made for this project, and recorded here with its source URL and licence.
+All audio is **original and made for this project**; there are no samples, downloads or third-party recordings.
+
+- **Background music** is composed and played live in the browser by `src/audio/music.ts` (Web Audio): a soft, melodic score: a composed 8-bar tune for each of day / evening / night (own key, scale and tempo) on a gentle music-box/flute voice with echo, and instrument layers that follow where you are (Read mode, street, shrine).
+- **Sound effects** (`public/assets/audio/*.wav`: blip, footsteps, open/close chimes, interact, shrine bell, post-box thunk, wooden ema-plaque clack, click, power-on) are synthesised by `scripts/audio/build.ts` (`npm run audio`).
 
 ## Libraries
 

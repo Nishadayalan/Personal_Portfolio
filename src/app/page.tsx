@@ -9,6 +9,7 @@ import { Contact } from "@/components/read-mode/Contact";
 import { Noren } from "@/components/read-mode/Section";
 import { ReadMotion } from "@/components/read-mode/ReadMotion";
 import { ExploreLauncher } from "@/components/ExploreLauncher";
+import { AudioBoot } from "@/components/AudioBoot";
 import { profile } from "@/content/profile";
 
 /**
@@ -54,6 +55,7 @@ export default function Page() {
       </footer>
       <ReadMotion />
       <ExploreLauncher />
+      <AudioBoot />
     </>
   );
 }

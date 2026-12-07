@@ -1,6 +1,7 @@
 "use client";
 /** Time-of-day toggle with pixel icons (shared by the Read-mode and Explore-mode HUDs). */
 import { useAppStore } from "@/store/useAppStore";
+import { audio } from "@/audio";
 import { PixelIcon } from "@/components/ui-kit/PixelIcon";
 import type { ThemeName } from "@/content/profile";
 
@@ -22,7 +23,10 @@ export function ThemeToggle() {
           role="radio"
           aria-checked={theme === b.t}
           className="hud__theme-btn"
-          onClick={() => setTheme(b.t)}
+          onClick={() => {
+            audio.sfx("click");
+            setTheme(b.t);
+          }}
           title={b.label}
         >
           <PixelIcon name={b.icon} size={24} />

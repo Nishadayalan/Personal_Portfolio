@@ -8,6 +8,7 @@ import { useAppStore, hydrateStoreFromDom } from "@/store/useAppStore";
 import { PixelIcon } from "@/components/ui-kit/PixelIcon";
 import { profile, RESUME_FILENAME } from "@/content/profile";
 import { ThemeToggle } from "./ThemeToggle";
+import { SoundToggle } from "./SoundToggle";
 
 export const STOPS = [
   { id: "about", en: "About", jp: "自己紹介" },
@@ -44,7 +45,7 @@ export function ReadHud() {
     <header className="hud" data-hud>
       <a className="hud__logo" href="#top" aria-label="Back to the station (top of page)">
         <span className="hud__logo-mark" aria-hidden="true" />
-        <span className="t-pixel-16">NISHA.EXE</span>
+        <span className="t-pixel-16">NISHA</span>
       </a>
 
       <nav className="hud__line" aria-label="Sections">
@@ -74,6 +75,7 @@ export function ReadHud() {
           <PixelIcon name="sparkle" size={16} />
           Explore
         </button>
+        <SoundToggle />
         <ThemeToggle />
         {resume ? (
           <a className="px-btn px-btn--sm" href={resume} download={RESUME_FILENAME}>

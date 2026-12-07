@@ -27,6 +27,8 @@ export class Avatar extends Container {
   private stuckTime = 0;
   /** emitted when a dust puff should appear at the feet */
   onDust?: (x: number, y: number) => void;
+  /** emitted on each footfall (walk frames 0 and 3); `left` alternates feet */
+  onStep?: (left: boolean) => void;
   /** emitted on the interact action (Phase 3 hooks interactables here) */
   onInteract?: (facing: Facing) => void;
 
@@ -37,6 +39,9 @@ export class Avatar extends Container {
     this.addChild(shadow);
     this.sprite = new AnimatedSprite({ textures: sheet.animations["idle_down"], autoUpdate: true });
     this.sprite.anchor.set(0.5, 46 / 48);
+    this.sprite.onFrameChange = (f) => {
+      if (this.current.startsWith("walk_") && (f === 0 || f === 3)) this.onStep?.(f === 0);
+    };
     this.sprite.roundPixels = true;
     this.addChild(this.sprite);
     this.play("idle", FPS.idle);

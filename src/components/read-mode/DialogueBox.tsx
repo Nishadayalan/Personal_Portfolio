@@ -8,6 +8,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "@/store/useAppStore";
+import { audio } from "@/audio";
 
 export function DialogueBox({ pages, speaker }: { pages: string[]; speaker: string }) {
   const [page, setPage] = useState(0);
@@ -41,7 +42,10 @@ export function DialogueBox({ pages, speaker }: { pages: string[]; speaker: stri
     if (shown < 0 || done) return;
     const ch = text[shown - 1];
     const delay = ch && ".,!?".includes(ch) ? 160 : 22;
-    const id = window.setTimeout(() => setShown((n) => n + 1), delay);
+    const id = window.setTimeout(() => {
+      if (text[shown] && text[shown] !== " ") audio.sfx("blip", 0.92 + (shown % 5) * 0.04);
+      setShown((n) => n + 1);
+    }, delay);
     return () => window.clearTimeout(id);
   }, [shown, done, text]);
 

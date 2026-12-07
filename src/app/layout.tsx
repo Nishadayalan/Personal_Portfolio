@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.title, template: `%s · ${profile.name}` },
   description: profile.seoDescription,
-  applicationName: "NISHA.EXE",
+  applicationName: "Nisha",
   authors: [{ name: profile.name, url: profile.links.github.href ?? undefined }],
   keywords: [
     "Nisha D",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     type: "profile",
     title: site.title,
     description: profile.seoDescription,
-    siteName: "NISHA.EXE — Pixel Japan",
+    siteName: "Nisha",
     locale: "en_IN",
     url: "/",
   },

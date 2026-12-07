@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { contactSchema } from "@/lib/contact-schema";
 import { prefersReducedMotion } from "@/store/useAppStore";
 import { PixelIcon } from "@/components/ui-kit/PixelIcon";
+import { audio } from "@/audio";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; msg: string };
 type FieldErrors = Partial<Record<"name" | "email" | "message", string>>;
@@ -86,6 +87,7 @@ export function ContactForm() {
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (!res.ok || !data.ok) throw new Error(data.error ?? "The post office is closed right now.");
+      audio.sfx("thunk");
       await postAnimation();
       setStatus({ kind: "sent" });
     } catch (err) {

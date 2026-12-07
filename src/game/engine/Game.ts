@@ -16,6 +16,7 @@ import { GateTracker, nearestInteractable } from "../systems/interact";
 import { Avatar, Pet } from "../entities/Avatar";
 import { TownScene } from "../scenes/TownScene";
 import { EXTRA_COLLIDERS, TOWN, type Interactable } from "../zones/town";
+import { audio } from "@/audio";
 
 export interface GameOptions {
   host: HTMLElement;
@@ -95,6 +96,7 @@ export class Game {
     this.avatar.label = "dynamic";
     this.avatar.position.set(zone.spawn.x, zone.spawn.y);
     this.avatar.onDust = (x, y) => this.scene.puff(x, y);
+    this.avatar.onStep = (left) => audio.sfx(left ? "step" : "step2", 0.9 + Math.random() * 0.2);
     this.avatar.onInteract = () => {
       if (this.near) this.opts.onOpen(this.near);
     };
@@ -136,6 +138,9 @@ export class Game {
         this.scene.setPrompt(near);
         this.opts.onPrompt(near);
       }
+      // interactive music: street ↔ shrine layers follow the avatar
+      const seg = TOWN.segments.find((s) => this.avatar.x >= s.from && this.avatar.x < s.to);
+      if (seg) audio.area(seg.variant);
       for (const g of this.gates.update(this.avatar.x, this.avatar.y)) {
         this.scene.lightGate(g.id);
         this.opts.onGatePassed(g);

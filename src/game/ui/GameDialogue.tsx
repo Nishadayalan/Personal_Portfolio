@@ -7,6 +7,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "@/store/useAppStore";
+import { audio } from "@/audio";
 
 export function GameDialogue({ speaker, pages, onClose }: { speaker: string; pages: string[]; onClose: () => void }) {
   const [page, setPage] = useState(0);
@@ -19,7 +20,13 @@ export function GameDialogue({ speaker, pages, onClose }: { speaker: string; pag
   useEffect(() => {
     if (done) return;
     const ch = text[shown - 1];
-    const id = window.setTimeout(() => setShown((n) => n + 1), ch && ".,!?".includes(ch) ? 150 : 22);
+    const id = window.setTimeout(
+      () => {
+        if (text[shown] && text[shown] !== " ") audio.sfx("blip", 0.92 + (shown % 5) * 0.04);
+        setShown((n) => n + 1);
+      },
+      ch && ".,!?".includes(ch) ? 150 : 22,
+    );
     return () => window.clearTimeout(id);
   }, [shown, done, text]);
 
