@@ -3,7 +3,8 @@
  * Parsed from resume.pdf (Nov 2026). Both Read mode and Explore mode read from here.
  * Anything not present in the resume is marked TODO and listed in docs/TODO.md.
  *
- * Privacy: the phone number from the resume is intentionally NOT stored here.
+ * Privacy: the phone number is intentionally NOT stored here or shown on the page.
+ * (The downloadable public/resume.pdf does include it, by Nisha's choice: docs/DECISIONS.md #30.)
  * The email is stored encoded only (see `emailEncoded`) so it never appears as
  * plain text in server-rendered HTML or JS bundles.
  */
@@ -27,7 +28,7 @@ export interface Profile {
   links: {
     github: Link;
     linkedin: Link;
-    /** null until a phone-free resume PDF is placed at public/resume.pdf */
+    /** public/resume.pdf (null = "coming soon" state) */
     resume: Link;
   };
   seoDescription: string;
@@ -125,8 +126,7 @@ export const profile: Profile = {
   links: {
     github: { label: "GitHub", href: "https://github.com/Nishadayalan" },
     linkedin: { label: "LinkedIn", href: "https://www.linkedin.com/in/nisha-d-a28511290" },
-    // TODO: place a phone-free resume at public/resume.pdf, then set href: "/resume.pdf"
-    resume: { label: "Resume", href: null },
+    resume: { label: "Resume", href: "/resume.pdf" },
   },
   seoDescription:
     "Nisha D — final-year B.Tech (AI & Data Science) student and full-stack developer building role-based web applications with Java, Spring Boot, Spring Security, React and PostgreSQL.",
@@ -377,6 +377,9 @@ export const achievements: Achievement[] = [
     detail: "B.Tech in Artificial Intelligence & Data Science, Saveetha Engineering College (2023 – 2027).",
   },
 ];
+
+/** File name visitors get when they download the resume. */
+export const RESUME_FILENAME = "Nisha_D_Resume.pdf";
 
 export const site = {
   /** TODO: set to the production domain once deployed. */

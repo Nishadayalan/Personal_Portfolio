@@ -6,7 +6,7 @@
 import { useEffect, useState } from "react";
 import { useAppStore, hydrateStoreFromDom } from "@/store/useAppStore";
 import { PixelIcon } from "@/components/ui-kit/PixelIcon";
-import { profile } from "@/content/profile";
+import { profile, RESUME_FILENAME } from "@/content/profile";
 import { ThemeToggle } from "./ThemeToggle";
 
 export const STOPS = [
@@ -76,7 +76,7 @@ export function ReadHud() {
         </button>
         <ThemeToggle />
         {resume ? (
-          <a className="px-btn px-btn--sm" href={resume} download>
+          <a className="px-btn px-btn--sm" href={resume} download={RESUME_FILENAME}>
             <PixelIcon name="download" size={16} />
             Resume
           </a>

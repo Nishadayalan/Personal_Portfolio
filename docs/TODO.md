@@ -9,7 +9,8 @@ Nothing here is invented on the site. Each item shows a "coming soon" state, or 
 - [ ] **Employee Task Management Platform:** GitHub repo URL
 - [ ] **CHARM:** GitHub repo URL
 - [ ] **SchemeSense:** GitHub repo URL
-- [ ] **Resume:** put a **phone-free** PDF at `public/resume.pdf`, then set `profile.links.resume.href = "/resume.pdf"`
+- [x] **Resume:** `public/resume.pdf` added (downloads as `Nisha_D_Resume.pdf`). It includes the phone number, by choice
+- [ ] Optional: the resume Summary still says "enterprise application development"; the site says software development / full-stack
 
 ## Missing resume data
 

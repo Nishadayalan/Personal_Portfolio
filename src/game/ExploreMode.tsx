@@ -5,7 +5,7 @@
  */
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { useAppStore, prefersReducedMotion, type PlaceId } from "@/store/useAppStore";
-import { journey } from "@/content/profile";
+import { journey, profile, RESUME_FILENAME } from "@/content/profile";
 import { ThemeToggle } from "@/components/hud/ThemeToggle";
 import { PixelIcon } from "@/components/ui-kit/PixelIcon";
 import { Game } from "./engine/Game";
@@ -113,6 +113,12 @@ export default function ExploreMode() {
           [ Recruiter? Skip to Read mode ]
         </button>
         <div className="explore__hud-right">
+          {profile.links.resume.href ? (
+            <a className="px-btn px-btn--sm" href={profile.links.resume.href} download={RESUME_FILENAME}>
+              <PixelIcon name="download" size={16} />
+              Resume
+            </a>
+          ) : null}
           <ThemeToggle />
         </div>
       </div>

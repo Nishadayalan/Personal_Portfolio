@@ -4,7 +4,7 @@
  * (never present as plain text in the HTML) and revealed on request.
  */
 import { useState } from "react";
-import { profile, decodeEmail } from "@/content/profile";
+import { profile, decodeEmail, RESUME_FILENAME } from "@/content/profile";
 
 interface Row {
   time: string;
@@ -75,7 +75,7 @@ export function Departures() {
                   <a
                     href={r.href}
                     {...(r.external ? { target: "_blank", rel: "noopener noreferrer me" } : {})}
-                    {...(r.download ? { download: true } : {})}
+                    {...(r.download ? { download: RESUME_FILENAME } : {})}
                   >
                     {r.dest}
                     {r.external ? <span className="sr-only"> (opens in a new tab)</span> : null}
