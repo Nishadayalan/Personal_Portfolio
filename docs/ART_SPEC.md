@@ -75,15 +75,16 @@ These choices keep her clearly different from licensed characters: a cream knit 
 
 All layers tile horizontally (left edge matches the right edge). Bottom-anchored.
 
-| File            | Size                  | Notes                                                                                     |
-| --------------- | --------------------- | ----------------------------------------------------------------------------------------- |
-| `sky.png`       | 480×270               | banded gradient with dithered seams. Clouds (day/evening), stars (night). Drifts slowly   |
-| `celestial.png` | 40×40 (evening 56×56) | sun / setting sun / moon, separate so it does not tile                                    |
-| `far.png`       | **960**×160           | mountains + distant skyline + tree line. Tall peak and tower appear once per tile         |
-| `mid.png`       | 480×150               | machiya, apartments, shopfronts, power poles + wires; hazed 18–28% toward the sky colour  |
-| `ground.png`    | 480×28                | pavement (14) → curb (2) → road (12). Night adds wet neon reflections                     |
-| `platform.png`  | 480×40                | station platform with yellow tactile strip + rails (hero only)                            |
-| `noren.png`     | 96×40                 | section divider: rod + 3 split panels with a 5-petal sakura crest. Rendered at 0.5× scale |
+| File            | Size                  | Notes                                                                                           |
+| --------------- | --------------------- | ----------------------------------------------------------------------------------------------- |
+| `sky.png`       | 480×270               | banded gradient with dithered seams + stars (night). Drifts slowly                              |
+| `clouds.png`    | 480×270               | clouds only, on transparency, drawn **in front of** the sun / moon; drifts in step with the sky |
+| `celestial.png` | 40×40 (evening 56×56) | sun / setting sun / moon, separate so it does not tile                                          |
+| `far.png`       | **960**×160           | mountains + distant skyline + tree line. Tall peak and tower appear once per tile               |
+| `mid.png`       | 480×150               | machiya, apartments, shopfronts, power poles + wires; hazed 18–28% toward the sky colour        |
+| `ground.png`    | 480×28                | pavement (14) → curb (2) → road (12). Night adds wet neon reflections                           |
+| `platform.png`  | 480×40                | station platform with yellow tactile strip + rails (hero only)                                  |
+| `noren.png`     | 96×40                 | section divider: rod + 3 split panels with a 5-petal sakura crest. Rendered at 0.5× scale       |
 
 ### 2b. Shrine-lake set (Journey + Achievements banners, the game's shrine zone)
 

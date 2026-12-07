@@ -31,6 +31,16 @@
   background-position: 0 0;
   animation: sky-drift 240s steps(240) infinite;
 }
+/* clouds: own layer so the sun / moon sits BEHIND them; drifts in step with the sky */
+.scene__clouds {
+  inset: 0;
+  left: 0;
+  right: 0;
+  background-image: var(--art-clouds);
+  background-size: calc(480px * var(--s)) calc(270px * var(--s));
+  background-position: 0 0;
+  animation: sky-drift 240s steps(240) infinite;
+}
 @keyframes sky-drift {
   to {
     background-position-x: calc(-480px * var(--s));
@@ -261,6 +271,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .scene__sky,
+  .scene__clouds,
   .sprite,
   .steam,
   .petal {

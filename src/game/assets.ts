@@ -12,6 +12,7 @@ TextureStyle.defaultOptions.scaleMode = "nearest";
 export const THEMED = {
   // backgrounds (street + shrine segments)
   sky: "/assets/read/{t}/sky.png",
+  clouds: "/assets/read/{t}/clouds.png",
   celestial: "/assets/read/{t}/celestial.png",
   far: "/assets/read/{t}/far.png",
   mid: "/assets/read/{t}/mid.png",

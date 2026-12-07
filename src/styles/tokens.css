@@ -142,6 +142,7 @@
 /* Theme-specific art (only the active theme's images are fetched). */
 [data-theme="day"] {
   --art-sky: url("/assets/read/day/sky.png");
+  --art-clouds: url("/assets/read/day/clouds.png");
   --art-far: url("/assets/read/day/far.png");
   --art-mid: url("/assets/read/day/mid.png");
   --art-noren: url("/assets/read/day/noren.png");
@@ -160,6 +161,7 @@
 }
 [data-theme="evening"] {
   --art-sky: url("/assets/read/evening/sky.png");
+  --art-clouds: url("/assets/read/evening/clouds.png");
   --art-far: url("/assets/read/evening/far.png");
   --art-mid: url("/assets/read/evening/mid.png");
   --art-noren: url("/assets/read/evening/noren.png");
@@ -178,6 +180,7 @@
 }
 [data-theme="night"] {
   --art-sky: url("/assets/read/night/sky.png");
+  --art-clouds: url("/assets/read/night/clouds.png");
   --art-far: url("/assets/read/night/far.png");
   --art-mid: url("/assets/read/night/mid.png");
   --art-noren: url("/assets/read/night/noren.png");

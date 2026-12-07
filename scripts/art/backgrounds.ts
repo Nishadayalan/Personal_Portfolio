@@ -18,10 +18,19 @@ const wd = (a: number, b: number, w = LAYER_W) => {
 // ---------------------------------------------------------------------------
 // SKY
 // ---------------------------------------------------------------------------
-export function sky(p: Pal, theme: Theme): Img {
+/**
+ * Sky layer. `layer` picks what is drawn so the sun / moon can sit BETWEEN them:
+ *   "sky"    gradient + stars only (back)
+ *   "clouds" clouds only, on transparency (front)
+ *   "all"    both (used for the OG card / previews)
+ * The random sequence is consumed identically in every mode, so the split layers line up exactly.
+ */
+export function sky(p: Pal, theme: Theme, layer: "all" | "sky" | "clouds" = "all"): Img {
   const W = LAYER_W;
   const H = 270;
-  const img = new Img(W, H);
+  const out = new Img(W, H);
+  const scratch = new Img(W, H); // receives whatever this mode doesn't draw
+  let img = layer === "clouds" ? scratch : out;
   const n = p.sky.length - 1;
   for (let y = 0; y < H; y++) {
     const f = (y / (H - 1)) * n;
@@ -70,8 +79,9 @@ export function sky(p: Pal, theme: Theme): Img {
             { x: 280, y: 55, w: 140, h: 16 },
             { x: 400, y: 120, w: 80, h: 10 },
           ];
+  img = layer === "sky" ? scratch : out;
   for (const c of clouds) cloud(img, p, c.x, c.y, c.w, c.h, r, theme);
-  return img;
+  return out;
 }
 
 function cloud(img: Img, p: Pal, cx: number, base: number, w: number, h: number, r: () => number, theme: Theme) {

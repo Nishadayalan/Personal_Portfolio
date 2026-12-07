@@ -1,6 +1,6 @@
 /**
  * The town scene. Layers (back → front):
- *   sky (0.04) · sun/moon (0.02) · far (0.2) · mid (0.45)      ← screen-fixed TilingSprites, one set per segment
+ *   sky (0.04) · sun/moon (0.02) · clouds (0.04, in front of the sun/moon) · far (0.2) · mid (0.45)      ← screen-fixed TilingSprites, one set per segment
  *   world: ground strips + y-sorted entities + additive lights + prompts   ← camera (1.0)
  *   foreground foliage (1.25)                                   ← screen-fixed TilingSprite
  * Two art segments (street, shrine) share one world: each segment's background layers are
@@ -50,6 +50,7 @@ export class TownScene {
 
   private sky: TilingSprite;
   private celestial: Sprite;
+  private clouds: TilingSprite;
   private fg: TilingSprite;
   private segments: SegmentLayers[] = [];
   private seams: Sprite[] = [];
@@ -73,7 +74,9 @@ export class TownScene {
     this.sky = new TilingSprite({ texture: tex.sky, width: VIEW_W, height: 270 });
     this.celestial = new Sprite(tex.celestial);
     this.celestial.position.set(500, 24);
-    this.root.addChild(this.sky, this.celestial);
+    // clouds drift with the sky but are drawn over the sun / moon
+    this.clouds = new TilingSprite({ texture: tex.clouds, width: VIEW_W, height: 270 });
+    this.root.addChild(this.sky, this.celestial, this.clouds);
 
     for (const seg of zone.segments) {
       const k = LAYER_KEYS[seg.variant];
@@ -182,6 +185,7 @@ export class TownScene {
     this.world.position.set(-camX, -camY);
     const pm = this.reducedMotion ? 0 : 1;
     this.sky.tilePosition.x = Math.round(-camX * PARALLAX.sky * pm);
+    this.clouds.tilePosition.x = this.sky.tilePosition.x;
     this.celestial.x = Math.round(500 - camX * PARALLAX.celestial * pm);
     for (const s of this.segments) {
       const x0 = Math.max(0, Math.min(VIEW_W, s.from - camX));
@@ -216,6 +220,7 @@ export class TownScene {
   setTheme(tex: ThemeTextures, theme: ThemeName) {
     this.theme = theme;
     this.sky.texture = tex.sky;
+    this.clouds.texture = tex.clouds;
     this.celestial.texture = tex.celestial;
     for (const s of this.segments) {
       const k = LAYER_KEYS[s.variant];

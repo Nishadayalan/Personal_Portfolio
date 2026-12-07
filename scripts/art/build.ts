@@ -34,7 +34,8 @@ const save = (rel: string, img: Img) => {
 for (const theme of THEMES) {
   const p = PAL[theme];
   const d = `read/${theme}`;
-  save(`${d}/sky.png`, BG.sky(p, theme));
+  save(`${d}/sky.png`, BG.sky(p, theme, "sky"));
+  save(`${d}/clouds.png`, BG.sky(p, theme, "clouds"));
   save(`${d}/celestial.png`, BG.celestial(p, theme));
   save(`${d}/far.png`, BG.far(p, theme));
   save(`${d}/mid.png`, BG.mid(p, theme));

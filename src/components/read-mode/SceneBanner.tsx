@@ -54,6 +54,7 @@ export function SceneBanner({
       <div aria-hidden="true">
         <div className="scene__layer scene__sky" />
         {celestial ? <div className="scene__celestial" data-depth="0.05" /> : null}
+        <div className="scene__layer scene__clouds" />
         <div className="scene__layer scene__far" data-depth="0.15" />
         <div className="scene__layer scene__mid" data-depth="0.35" />
         <div className={`scene__layer ${ground === "platform" ? "scene__platform" : "scene__ground"}`} />
